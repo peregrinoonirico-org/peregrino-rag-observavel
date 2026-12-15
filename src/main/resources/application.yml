@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: peregrino-rag-observavel
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,info
+  endpoint:
+    health:
+      show-details: always
+
+peregrino:
+  pricing:
+    # Tabela de preços configurável (USD por 1 mil tokens).
+    # Valores de exemplo na ordem de um modelo pequeno de mercado.
+    # Com o compositor extrativo local (stub), o custo calculado é 0 porque
+    # ele não é faturável; ao plugar um LLM real, a mesma fórmula passa a valer.
+    input-usd-per-1k-tokens: 0.00015
+    output-usd-per-1k-tokens: 0.00060

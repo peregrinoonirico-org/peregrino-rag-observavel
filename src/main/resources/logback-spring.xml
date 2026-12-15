@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <!-- Todo log sai em JSON estruturado, com os campos do MDC
+         (trace_id, service) em cada linha. -->
+    <appender name="JSON_CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="net.logstash.logback.encoder.LogstashEncoder">
+            <includeMdcKeyName>trace_id</includeMdcKeyName>
+            <includeMdcKeyName>service</includeMdcKeyName>
+            <customFields>{"app":"peregrino-rag-observavel"}</customFields>
+        </encoder>
+    </appender>
+
+    <logger name="br.com.peregrinoonirico" level="INFO"/>
+    <logger name="org.springframework" level="INFO"/>
+    <logger name="dev.langchain4j" level="WARN"/>
+
+    <root level="INFO">
+        <appender-ref ref="JSON_CONSOLE"/>
+    </root>
+</configuration>
